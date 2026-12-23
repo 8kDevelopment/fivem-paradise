@@ -4,6 +4,8 @@ A free desktop app for people who make FiveM servers and GTA V mods. You do not 
 
 It runs on your own PC. There is no login, and nothing you open is uploaded unless you choose an online AI model.
 
+**[Download](https://github.com/8kDevelopment/fivem-paradise/releases/latest)** · **[Join the Discord](https://discord.gg/xJDaFMZJH5)** · **[Community page](COMMUNITY.md)**
+
 ## Download
 
 Get the newest version from the [Releases page](https://github.com/8kDevelopment/fivem-paradise/releases/latest).
@@ -59,6 +61,7 @@ To update later, press **UPDATE** in the app. **DOWNGRADE** goes back to an olde
 ## Community and help
 
 - **[Community page](COMMUNITY.md):** where to ask, who is here and how to join in
+- **[Discord server](https://discord.gg/xJDaFMZJH5):** chat, get help and hear about new versions
 - **[Discussions](https://github.com/8kDevelopment/fivem-paradise/discussions):** questions and things you made
 - **[Report a bug or suggest an idea](https://github.com/8kDevelopment/fivem-paradise/issues/new/choose)**
 - **[Contributing](CONTRIBUTING.md)** and **[building from source](BUILDING.md)**

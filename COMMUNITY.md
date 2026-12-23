@@ -4,6 +4,7 @@
   <p>For people who make FiveM servers and GTA V mods. Beginners are welcome.</p>
   <p>
     <a href="https://github.com/8kDevelopment/fivem-paradise/releases/latest">Download</a> ·
+    <a href="https://discord.gg/xJDaFMZJH5">Discord</a> ·
     <a href="https://github.com/8kDevelopment/fivem-paradise/discussions">Discussions</a> ·
     <a href="https://github.com/8kDevelopment/fivem-paradise/issues">Issues</a> ·
     <a href="CODE_OF_CONDUCT.md">Rules</a>
@@ -14,6 +15,7 @@
 
 | I want to | Go here |
 |---|---|
+| Chat and get quick help | [Discord server](https://discord.gg/xJDaFMZJH5) |
 | Ask how something works | [Questions](https://github.com/8kDevelopment/fivem-paradise/discussions/categories/q-a) |
 | Show something I made | [Show and tell](https://github.com/8kDevelopment/fivem-paradise/discussions/categories/show-and-tell) |
 | Report a problem in the app | [Report a bug](https://github.com/8kDevelopment/fivem-paradise/issues/new?template=bug.yml) |
