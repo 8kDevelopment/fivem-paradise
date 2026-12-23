@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Framework</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="hud" hidden></aside>
+  <div id="notes" role="status"></div>
+  <main id="choose" hidden>
+    <div class="box">
+      <h1></h1>
+      <ul id="list"></ul>
+      <button id="new" class="go">New character</button>
+      <form id="form" hidden>
+        <label>First name<input name="first" maxlength="24" required></label>
+        <label>Last name<input name="last" maxlength="24" required></label>
+        <label>Date of birth<input name="birth" type="date" min="1920-01-01" max="2008-12-31" value="1995-01-01" required></label>
+        <label>Body<select name="gender"><option value="m">Male</option><option value="f">Female</option></select></label>
+        <button class="go">Create character</button>
+      </form>
+    </div>
+  </main>
+  <main id="bag" hidden>
+    <div class="box">
+      <header><h1>Inventory</h1><span id="weight"></span><button id="close">Close</button></header>
+      <ul id="items"></ul>
+      <p id="empty">You are not carrying anything.</p>
+    </div>
+  </main>
+  <main id="page" hidden>
+    <div class="box">
+      <header><h1></h1><input id="find" type="search" placeholder="Search" aria-label="Search"><button id="closePage">Close</button></header>
+      <div id="stats"></div>
+      <p id="note"></p>
+      <div id="forms"></div>
+      <h2></h2>
+      <ul id="rows"></ul>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

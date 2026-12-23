@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>FiveM resource forge</title>
+<meta name="claude:search" content="A tool for FiveM server owners and GTA 5 modders. Drop a GTA 5 mod, dlc.rpf, ZIP or folder and it builds a FiveM server resource or a player mods pack. It also builds clothing packs, generates client and server Lua scripts, and checks and optimizes existing resources. Red header with four tabs over a white workbench.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#d9341f,#b92a18);--bg:light-dark(#fff,#191718);--ink:light-dark(#1c1819,#f3efee);--mute:light-dark(#635b5c,#b3a9a8);--plane:light-dark(#f2efee,#262223);--line:light-dark(#d9d3d1,#3d3738);--hot:light-dark(#b82a17,#ff8b78);--dark:#231d1e;--sel:light-dark(#231d1e,#514648)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.08;margin:0}h2{font-size:26px}h3{font-size:19px}p{margin:0}
+button,select,input,textarea{font:inherit;color:inherit}input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;min-height:44px;padding:9px 11px;background:var(--bg);border:1px solid var(--line);border-radius:4px}
+textarea{min-height:92px;resize:vertical}button{min-height:44px;padding:9px 18px;border:0;border-radius:4px;background:var(--plane);cursor:pointer;font-weight:600}button.go{background:var(--red);color:#fff}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}a{color:var(--hot)}label>span{display:block;font-weight:600;margin-bottom:4px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--red);margin:0;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--red);color:#fff;padding:22px max(4vw,16px) 0}header>div{max-width:1240px;margin:auto}header h1{font-size:clamp(32px,4.4vw,46px)}header p{margin:6px 0 18px;max-width:62ch}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:rgb(0 0 0/.2);color:#fff;border-radius:4px 4px 0 0;font-size:17px}nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header><div><h1>FiveM resource forge</h1><p>Turn GTA 5 mods into FiveM resources, build clothing packs, write scripts and tune what you already run. Files stay on your computer.</p>
+<nav role="tablist" id="tabs"><button role="tab" data-t="convert">Convert a mod</button><button role="tab" data-t="clothing">Clothing</button><button role="tab" data-t="scripts">Scripts</button><button role="tab" data-t="optimize">Optimize</button></nav></div></header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:26px 0 60px;width:calc(100% - max(8vw,32px))}.work{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:32px;align-items:start}@media(max-width:860px){.work{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;gap:16px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.drop{background:var(--plane);border:2px dashed var(--mute);border-radius:6px;padding:22px 18px;display:grid;gap:12px;text-align:center}.drop.over{border-color:var(--red);background:var(--bg)}.drop p{color:var(--mute)}.drop div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.drop button{background:var(--sel);color:#fff;padding-inline:14px}
+.seg{display:grid;gap:8px;border:0;padding:0;margin:0}.seg legend{font-weight:600;padding:0;margin-bottom:4px}.seg label{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;background:var(--plane);border-radius:4px;cursor:pointer}.seg label:has(:checked){background:var(--sel);color:#fff}.seg input[type=radio]{margin:4px 0 0;accent-color:#ff6a54;width:18px;height:18px;min-height:0;flex:none}.seg b,.seg small{display:block}.seg small{font-size:14px;opacity:.85}
+.chk{display:flex;gap:10px;align-items:center;min-height:32px}.chk span{margin:0;font-weight:500}
+.empty{background:var(--plane);border-radius:6px;padding:26px}.empty ul{margin:14px 0 18px;padding:0;list-style:none;display:grid;gap:10px}.empty li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:14px}.empty li b{font-weight:600}@media(max-width:520px){.empty li{grid-template-columns:minmax(0,1fr);gap:0}}
+.bar{height:8px;background:var(--plane);border-radius:4px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;background:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:18px;margin:0 0 20px}.figs div b{display:block;font:700 32px/1 "Barlow Semi Condensed",sans-serif}.figs div span{color:var(--mute);font-size:15px}
+.save{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}.how{background:var(--plane);border-radius:4px;padding:14px 16px;margin-bottom:24px}.how code{font:14px/1.5 ui-monospace,Consolas,monospace;background:var(--bg);padding:2px 6px;border-radius:3px;overflow-wrap:anywhere}
+.notes{list-style:none;margin:10px 0 26px;padding:0}.notes li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}.notes b{font-weight:600}.notes .danger b:first-child,.notes .error b:first-child{color:var(--hot)}.notes div{overflow-wrap:anywhere}@media(max-width:520px){.notes li{grid-template-columns:minmax(0,1fr);gap:0}}
+.files{font:14px/1.45 ui-monospace,Consolas,monospace;margin:10px 0;max-height:420px;overflow:auto;background:var(--plane);border-radius:4px;padding:10px 14px}.files div{display:flex;justify-content:space-between;gap:16px}.files span{overflow-wrap:anywhere}.files i{font-style:normal;color:var(--mute);flex:none}
+details summary{cursor:pointer;font-weight:600;padding:8px 0}.hd{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.hd input{max-width:240px}
+</style>
+<main>
+<section id="p-convert" class="work">
+ <div class="side">
+  <div class="drop" data-in="convert"><h3>Drop a mod here</h3><p>dlc.rpf, OIV, ZIP, a mod folder or loose files</p><div><button data-pick="files">Choose files</button><button data-pick="dir">Choose folder</button></div></div>
+  <fieldset class="seg"><legend>Build for</legend>
+   <label><input type="radio" name="c-out" id="c-out-server" value="server" checked><span><b>Server resource</b><small>Everyone who joins gets it</small></span></label>
+   <label><input type="radio" name="c-out" id="c-out-client" value="client"><span><b>Player mod pack</b><small>Only on your own game, in the FiveM mods folder</small></span></label></fieldset>
+  <div class="two"><label><span>Resource name</span><input id="c-name" value="my_mod" maxlength="48" spellcheck="false"></label><label><span>Author</span><input id="c-author" placeholder="Mod author" maxlength="60"></label></div>
+  <label><span>Largest texture size</span><select id="c-tex"><option value="0">Keep original</option><option value="4096">4096 px</option><option value="2048" selected>2048 px</option><option value="1024">1024 px</option><option value="512">512 px</option></select></label>
+  <label class="chk" id="c-splitrow"><input type="checkbox" id="c-split"><span>Make one resource per mod</span></label>
+ </div>
+ <div class="res" id="r-convert"></div>
+</section>
+<section id="p-clothing" class="work" hidden>
+ <div class="side">
+  <div class="drop" data-in="clothing"><h3>Drop clothing here</h3><p>.ydd models with their .ytd textures, in a folder, ZIP or RPF</p><div><button data-pick="files">Choose files</button><button data-pick="dir">Choose folder</button></div></div>
+  <fieldset class="seg"><legend>Add as</legend>
+   <label><input type="radio" name="k-mode" id="k-mode-addon" value="addon" checked><span><b>New items</b><small>Keeps all original clothing</small></span></label>
+   <label><input type="radio" name="k-mode" id="k-mode-replace" value="replace"><span><b>Replacements</b><small>Overwrites original item numbers</small></span></label></fieldset>
+  <div class="two"><label><span>Pack name</span><input id="k-name" value="my_clothes" maxlength="40" spellcheck="false"></label><label><span>Author</span><input id="k-author" placeholder="Creator" maxlength="60"></label></div>
+  <label><span>Largest texture size</span><select id="k-tex"><option value="0">Keep original</option><option value="2048">2048 px</option><option value="1024" selected>1024 px</option><option value="512">512 px</option></select></label>
+ </div>
+ <div class="res"><div id="k-items"></div><div id="r-clothing"></div></div>
+</section>
+<style>
+#k-items table{width:100%;border-collapse:collapse;margin:10px 0 8px}#k-items th{text-align:left;font-weight:600;padding:6px 8px 6px 0}#k-items td{padding:5px 8px 5px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}#k-items td select,#k-items td input[type=number]{min-height:44px;padding:6px 8px}#k-items input[type=number]{width:84px}#k-items{margin-bottom:24px}
+#k-items .scroll{overflow-x:auto;max-height:520px;overflow-y:auto}@media(max-width:600px){#k-items table{font-size:15px}#k-items thead{display:none}#k-items tr{display:grid;padding:10px 0;border-top:1px solid var(--line)}#k-items td{display:grid;grid-template-columns:90px minmax(0,1fr);border:0;align-items:center}#k-items td::before{content:attr(data-l);font-weight:600}}
+.code{background:var(--dark);color:#f4eeed;border-radius:0 4px 4px 4px;padding:16px;overflow:auto;max-height:620px;margin:0;font:14px/1.5 ui-monospace,Consolas,monospace;tab-size:4}.ftabs{display:flex;flex-wrap:wrap;gap:4px}.ftabs button{border-radius:4px 4px 0 0;font:500 14px ui-monospace,Consolas,monospace;padding:8px 12px}.ftabs [aria-selected=true]{background:var(--dark);color:#fff}
+</style>
+<section id="p-scripts" class="work" hidden>
+ <div class="side">
+  <div class="two"><label><span>Script name</span><input id="s-name" value="corner_shop" maxlength="40" spellcheck="false"></label><label><span>Author</span><input id="s-author" placeholder="You" maxlength="60"></label></div>
+  <label><span>Framework</span><select id="s-fw"><option value="standalone">Standalone, no framework</option><option value="auto">All frameworks, found automatically</option><option value="own">Made with the framework builder</option><option value="esx">ESX Legacy</option><option value="qb">QBCore</option><option value="qbox">Qbox</option><option value="ox">ox_core</option><option value="sk">StreetKings</option><option value="nd">ND Framework</option><option value="qs">Quasar Framework (qs-core)</option><option value="ai">AI-Core</option><option value="vrp2">vRP 2</option><option value="vrp1">vRP 1</option><option value="vmenu">vMenu or basic server</option></select></label><label id="s-ownbox" hidden><span>Name of your framework</span><input id="s-own" value="my_framework" maxlength="40" spellcheck="false"></label><p class="sub" id="s-about" style="margin:-4px 0 4px"></p>
+  <div id="s-feats" class="side" style="gap:6px"></div>
+  <div id="s-opts" class="side"></div>
+ </div>
+ <div class="res" id="r-scripts"></div>
+</section>
+<section id="p-optimize" class="work" hidden>
+ <div class="side">
+  <div class="drop" data-in="optimize"><h3>Drop resources here</h3><p>One resource, or your whole resources folder</p><div><button data-pick="files">Choose files</button><button data-pick="dir">Choose folder</button></div></div>
+  <label><span>Largest texture size</span><select id="o-tex"><option value="0">Keep original</option><option value="2048" selected>2048 px</option><option value="1024">1024 px</option><option value="512">512 px</option></select></label>
+  <label class="chk"><input type="checkbox" id="o-fix" checked><span>Apply safe script fixes</span></label>
+ </div>
+ <div class="res" id="r-optimize"></div>
+</section>
+</main>
+<style>footer{background:var(--dark);color:#e9e2e0;padding:20px max(4vw,16px)}footer p{max-width:1240px;margin:auto;font-size:15px}</style>
+<footer><p>Convert only mods you made or have permission to use, and keep the author's credit. This tool does not open encrypted or escrow-locked files. Not affiliated with Rockstar Games or Cfx.re.</p></footer>
+<input type="file" id="f-files" multiple hidden><input type="file" id="f-dir" webkitdirectory hidden>
+
+<script id="engine">
+/*ENGINE*/
+</script>
+<script>
+/*LOGIC*/
+</script>
+<script>
+/*UI*/
+</script>
+</body></html>

@@ -1,0 +1,15 @@
+{
+  "name": "fivem-paradise-source",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ui": "python3 scripts/build_ui.py",
+    "start": "python3 scripts/build_ui.py && electron app",
+    "three": "esbuild vendor-src/three-entry.js --bundle --minify --format=iife --outfile=app/models.js",
+    "engine": "bash scripts/build_engine.sh",
+    "windows": "bash scripts/build_windows.sh",
+    "linux": "bash scripts/build_linux.sh"
+  },
+  "dependencies": { "node-llama-cpp": "3.22.4" },
+  "devDependencies": { "electron": "45.8.2", "esbuild": "^0.28.2", "resedit": "^3.1.1", "three": "^0.188.0" }
+}

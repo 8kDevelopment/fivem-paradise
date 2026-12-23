@@ -1,0 +1,1 @@
+{ "name": "fivem-paradise", "productName": "FiveM Paradise", "version": "2.1.0", "description": "FiveM resource converter, clothing and script tool with a local AI helper", "author": "FiveM Paradise", "main": "main.mjs", "type": "module", "private": true }

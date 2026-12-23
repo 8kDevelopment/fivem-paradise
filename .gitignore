@@ -1,0 +1,9 @@
+node_modules/
+build/
+dist/
+app/index.html
+app/engine/
+app/node_modules
+*.gguf
+.env
+__pycache__/

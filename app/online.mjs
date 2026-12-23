@@ -1,0 +1,35 @@
+/* Optional online models. Off until the user enters their own key. Requests go straight from this PC to the provider. */
+import { safeStorage } from 'electron';
+export default function online({ handle, cfg, saveCfg, app, emit, getJson, status, setBusy, busy, TEST }) {
+  const P = { openrouter: { name: 'OpenRouter', url: 'https://openrouter.ai/api/v1/' }, anthropic: { name: 'Anthropic', url: 'https://api.anthropic.com/v1/' } }; if (TEST) for (const k in P) P[k].url = TEST + '/' + k + '/';
+  const CLAUDE = [['claude-opus-5-6', 'Claude Opus 5.6'], ['claude-sonnet-5-6', 'Claude Sonnet 5.6'], ['claude-haiku-5-5', 'Claude Haiku 5.5']].map(([id, name]) => ({ id, name }));
+  const memory = {}; let ctl = null, list = null, at = 0; const o = () => cfg().online ||= {};
+  const key = p => { if (memory[p]) return memory[p]; const k = o().keys?.[p]; if (!k) return null; try { return memory[p] = safeStorage.decryptString(Buffer.from(k, 'base64')); } catch { return null; } }, prov = p => Object.hasOwn(P, p) ? P[p] : (() => { throw new Error('Unknown provider'); })();
+  handle('net:key', (p, k) => { prov(p); if (busy()) throw new Error('Wait for the answer first.'); delete memory[p]; if (o().keys) delete o().keys[p]; if (k) { k = String(k).trim(); if (!/^[\x21-\x7e]{16,400}$/.test(k)) throw new Error('This does not look like an API key.'); memory[p] = k; if (safeStorage.isEncryptionAvailable()) (o().keys ||= {})[p] = safeStorage.encryptString(k).toString('base64'); } else if (o().use?.p === p) delete o().use; saveCfg(); return status(); });
+  handle('net:models', async p => {
+    prov(p); if (p === 'anthropic') return CLAUDE; if (!list || Date.now() - at > 36e5) { const d = (await getJson(P.openrouter.url + 'models')).data; list = d.filter(m => !/:(batch|tee)$/.test(m.id) && (m.architecture?.output_modalities || ['text']).includes('text') && +m.pricing?.prompt >= 0).map(m => ({ id: m.id, name: String(m.name).slice(0, 90), in: m.pricing.prompt * 1e6, out: m.pricing.completion * 1e6, ctx: m.context_length || 0, made: m.created || 0 })); at = Date.now(); } return list;
+  });
+  handle('net:use', async (p, id) => { prov(p); if (!key(p)) throw new Error('Enter your key first.'); const m = (p === 'anthropic' ? CLAUDE : list || []).find(m => m.id === id); if (!m) throw new Error('This model is not available any more.'); o().use = { p, id, name: m.name }; saveCfg(); return status(); });
+  /* passwords and keys in the user's code never go out */
+  const clean = t => String(t).replace(/((?:sv_licenseKey|steam_webApiKey|rcon_password|mysql_connection_string|sv_tebexSecret|tebex_secret)\s+)("[^"\n]*"|\S+)/gi, '$1"[removed]"').replace(/https:\/\/(?:\w+\.)?discord(?:app)?\.com\/api\/webhooks\/[\w\/-]+/gi, '[webhook removed]').replace(/\b(mysql:\/\/[^:\s"']*:)[^@\s"']+@/gi, '$1[removed]@').replace(/((?:api[_-]?key|secret|token|password|passwd|pwd)["']?\s*[:=]\s*)(["'])[^"'\n]{6,}\2/gi, '$1$2[removed]$2').replace(/\b(sk-[\w-]{16,}|gh[pousr]_\w{20,}|cfxk_\w{10,})/g, '[key removed]');
+  const say = (s, n) => s === 401 || s === 403 ? `${n} did not accept this key. Check it, or make a new one.` : s === 402 ? `Your ${n} account has no credit left.` : s === 429 ? `${n} is limiting requests right now. Wait a moment, or choose another model.` : s === 404 ? 'This model is not available any more. Choose another one.' : s >= 500 ? `${n} has a problem right now. Try again in a moment.` : null;
+  function ask(q) {
+    const u = o().use, pr = P[u.p], k = key(u.p); if (!k) return { error: 'Enter your key again.' }; const c = ctl = new AbortController(); setBusy(true);
+    const messages = [...(q.history || []).map(h => ({ role: h.role === 'user' ? 'user' : 'assistant', content: clean(h.text) })), { role: 'user', content: clean(q.prompt) }], max = 8192, claude = u.p === 'anthropic';
+    (async () => {
+      let idle; const bump = () => { clearTimeout(idle); idle = setTimeout(() => c.abort(new Error('timeout')), 120000); };
+      try {
+        bump(); emit({ type: 'start' }); const r = await fetch(pr.url + (claude ? 'messages' : 'chat/completions'), { method: 'POST', redirect: 'error', signal: c.signal, headers: claude ? { 'content-type': 'application/json', 'x-api-key': k, 'anthropic-version': '2023-06-01' } : { 'content-type': 'application/json', authorization: 'Bearer ' + k, 'x-openrouter-title': 'FiveM Paradise' }, body: JSON.stringify(claude ? { model: u.id, max_tokens: max, stream: true, system: String(q.system), messages } : { model: u.id, max_tokens: max, stream: true, messages: [{ role: 'system', content: String(q.system) }, ...messages] }) });
+        if (!r.ok) { const t = (await r.text()).slice(0, 4000); let m; try { m = JSON.parse(t).error?.message; } catch { } throw new Error(say(r.status, pr.name) || `${pr.name} answered: ${String(m || 'error ' + r.status).slice(0, 300)}`); }
+        let buf = '', tin = 0, tout = 0, cost = null, cut = false; const dec = new TextDecoder();
+        const line = l => { if (!l.startsWith('data:')) return; const s = l.slice(5).trim(); if (!s || s === '[DONE]') return; let d; try { d = JSON.parse(s); } catch { return; } const err = d.error || d.choices?.[0]?.error; if (err) throw new Error(say(+err.code, pr.name) || `${pr.name} answered: ${String(err.message).slice(0, 300)}`);
+          if (claude) { if (d.type === 'content_block_delta' && d.delta?.type === 'text_delta') emit({ type: 'text', text: d.delta.text }); if (d.type === 'message_start') tin = d.message?.usage?.input_tokens || 0; if (d.type === 'message_delta') { tout = d.usage?.output_tokens || tout; cut = d.delta?.stop_reason === 'max_tokens'; } }
+          else { const x = d.choices?.[0]; if (x?.delta?.content) emit({ type: 'text', text: x.delta.content }); if (x?.finish_reason === 'length') cut = true; if (d.usage) { tin = d.usage.prompt_tokens || 0; tout = d.usage.completion_tokens || 0; cost = d.usage.cost ?? cost; } } };
+        for await (const b of r.body) { bump(); buf += dec.decode(b, { stream: true }); let i; while ((i = buf.indexOf('\n')) >= 0) { line(buf.slice(0, i).trimEnd()); buf = buf.slice(i + 1); } if (buf.length > 5e6) throw new Error('The answer was damaged.'); } if (buf) line(buf);
+        setBusy(false); emit({ type: 'done', cut, usage: { in: tin, out: tout, cost } });
+      } catch (e) { setBusy(false); const slow = c.signal.reason?.message === 'timeout'; emit(c.signal.aborted && !slow ? { type: 'done', stopped: true } : { type: 'error', message: slow ? pr.name + ' stopped answering.' : /fetch failed|terminated|ECONN|ENOTFOUND/.test(e.message) ? `No connection to ${pr.name}. Check your internet.` : e.message }); }
+      finally { clearTimeout(idle); c.abort(); if (ctl === c) ctl = null; }
+    })(); return { ok: true };
+  }
+  return { ask, stop: () => ctl?.abort(), off: () => { delete o().use; }, active: () => { const u = o().use; return u && key(u.p) ? { id: 'online', label: u.name, provider: P[u.p].name, online: true, installed: true } : null; }, status: () => Object.fromEntries(Object.keys(P).map(p => [p, !!key(p)])) };
+}

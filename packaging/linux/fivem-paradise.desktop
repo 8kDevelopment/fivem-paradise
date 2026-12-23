@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=FiveM Paradise
+Comment=Convert mods and make scripts, cars, clothing and frameworks for FiveM
+Exec=@BIN@
+Icon=@ICON@
+Terminal=false
+Categories=Development;Utility;
+Keywords=fivem;gta;mods;lua;
+StartupWMClass=fivem-paradise

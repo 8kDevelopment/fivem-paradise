@@ -1,0 +1,113 @@
+* { box-sizing: border-box; margin: 0 }
+html, body { height: 100%; overflow: hidden; background: rgb(var(--bg)); color: var(--text) }
+body { font: 400 calc(clamp(13px, 1.05vw, 24px) * var(--size))/1.5 var(--font), "Segoe UI", system-ui, sans-serif }
+h1, h2 { font-family: var(--headfont), "Segoe UI", sans-serif; color: var(--head) }
+button, input { font: inherit; color: inherit }
+button { cursor: pointer; border: 0 }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+[hidden] { display: none !important }
+
+/* background */
+#slides { position: fixed; inset: 0; filter: var(--filter) }
+#slides > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: var(--fit); opacity: 0; transition: opacity 1.2s, transform 1.2s }
+#slides > .on { opacity: 1; transform: none }
+[data-change=slide] #slides > .in { transform: translateX(100%); opacity: 1 }
+[data-change=slide] #slides > .in.on { transform: none }
+[data-change=slide] #slides > .out { transform: translateX(-100%); opacity: 1 }
+[data-change=grow] #slides > .in:not(.on) { transform: scale(1.25) }
+[data-change=none] #slides > * { transition: none }
+[data-zoom=yes] #slides > img.on { animation: zoom 30s ease-in-out infinite alternate }
+@keyframes zoom { from { transform: scale(1) } to { transform: scale(1.1) } }
+#tint { position: fixed; inset: 0; background: var(--accent); opacity: var(--tint); mix-blend-mode: multiply }
+#shade { position: fixed; inset: 0; background: rgba(var(--shade), calc(var(--dark) * .73)) }
+[data-layout=left] #shade { background: linear-gradient(90deg, rgba(var(--shade), var(--dark)) 0, rgba(var(--shade), calc(var(--dark) * .78)) 34%, rgba(var(--shade), 0) 62%) }
+[data-layout=right] #shade { background: linear-gradient(270deg, rgba(var(--shade), var(--dark)) 0, rgba(var(--shade), calc(var(--dark) * .78)) 34%, rgba(var(--shade), 0) 62%) }
+[data-layout=bottom] #shade, [data-layout=small] #shade { background: linear-gradient(0deg, rgba(var(--shade), var(--dark)) 0, rgba(var(--shade), calc(var(--dark) * .65)) 32%, rgba(var(--shade), 0) 60%) }
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none }
+
+/* text */
+main { position: fixed; display: grid; gap: 2.6vh; max-height: 84vh }
+main > div { width: 100% }
+[data-layout=left] main { left: 4vw; top: 8vh; width: 34vw; min-height: 80vh; align-content: center }
+[data-layout=right] main { right: 4vw; top: 8vh; width: 34vw; min-height: 80vh; align-content: center }
+[data-layout=center] main { left: 22vw; right: 22vw; top: 8vh; min-height: 80vh; align-content: center; justify-items: center; text-align: center }
+[data-layout=bottom] main { left: 4vw; right: 4vw; bottom: 11vh; grid-template-columns: 1fr 1fr; align-items: end }
+[data-layout=split] main { left: 4vw; right: 4vw; top: 8vh; min-height: 80vh; grid-template-columns: 34vw 30vw; justify-content: space-between; align-items: center }
+[data-layout=small] main { left: 4vw; bottom: 11vh; width: 50vw }
+#logo { display: block; max-height: calc(18vh * var(--logo)); max-width: calc(24vw * var(--logo)); margin-bottom: 1.6vh }
+[data-layout=center] #logo { margin-inline: auto }
+h1 { font-size: 3.4em; line-height: 1.05; font-weight: 800; overflow-wrap: anywhere }
+[data-title=upper] h1 { text-transform: uppercase; letter-spacing: .04em }
+[data-title=fade] h1 { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent }
+[data-title=glow] h1 { text-shadow: 0 0 .5em var(--accent) }
+[data-title=line] h1 { color: transparent; -webkit-text-stroke: .03em var(--head) }
+h2 { font-size: 1.15em; margin-bottom: .4em }
+.sub { font-size: 1.25em }
+#hello { color: var(--accent); font-weight: 700 }
+#tip { min-height: 1.6em; margin-top: 1.2vh; color: var(--soft) }
+#links { display: flex; flex-wrap: wrap; gap: .5em; margin-top: 1.4vh }
+[data-layout=center] #links { justify-content: center }
+#links button { background: none; color: var(--link); font-weight: 700; padding: .3em .7em; border: 1px solid currentColor; border-radius: var(--radius) }
+
+/* boxes */
+.box { border-radius: var(--radius); padding: .9em 1.1em }
+[data-panel=solid] .box { background: rgba(var(--panel), var(--panelon)) }
+[data-panel=glass] .box { background: rgba(var(--panel), calc(var(--panelon) * .6)); backdrop-filter: blur(14px) }
+[data-panel=line] .box { border: 1px solid var(--soft) }
+[data-panel=none] main .box { padding: 0 }
+#info { display: grid; gap: 1.2em 1.4em; text-align: left; width: 100%; max-height: 56vh; overflow: auto }
+#info::-webkit-scrollbar { width: 6px }
+#info::-webkit-scrollbar-thumb { background: var(--soft); border-radius: 3px }
+[data-info=all] #info { grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)) }
+#tabs { display: flex; flex-wrap: wrap; gap: .4em; margin-bottom: .2em }
+#tabs button { background: none; padding: .3em .8em; border-radius: var(--radius); color: var(--soft); font-weight: 700 }
+#tabs button[aria-selected=true] { background: var(--button); color: var(--buttontext) }
+ol, ul { padding-left: 1.3em }
+ul { list-style: none; padding: 0 }
+li { overflow-wrap: anywhere }
+li + li { margin-top: .15em }
+li span { color: var(--soft) }
+kbd { display: inline-block; min-width: 2.2em; text-align: center; border: 1px solid var(--soft); border-radius: 4px; padding: 0 .4em; font: inherit; font-weight: 700 }
+
+/* corners with the music player, picture buttons and clock */
+.corner { position: fixed; display: grid; gap: .8em; z-index: 3 }
+.corner.tl { left: 1.6vw; top: 2.4vh } .corner.tr { right: 1.6vw; top: 2.4vh; justify-items: end }
+.corner.bl { left: 1.6vw; bottom: 9vh } .corner.br { right: 1.6vw; bottom: 9vh; justify-items: end }
+#player { width: min(22em, 40vw) }
+[data-panel=none] .corner .box, [data-panel=line] .corner .box { background: rgba(var(--shade), .6) }
+#song { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#artist { color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.row { display: flex; align-items: center; gap: .5em }
+.row + .row { margin-top: .5em }
+input[type=range] { flex: 1; min-width: 3em; height: 1.4em; margin: 0; accent-color: var(--accent); cursor: pointer }
+.time { font-size: .85em; color: var(--soft); font-variant-numeric: tabular-nums; min-width: 2.6em }
+.b { width: 2.3em; height: 2.3em; display: grid; place-items: center; border-radius: var(--radius); background: none; color: var(--text); flex: none }
+.b:hover { background: rgba(127, 127, 127, .3) }
+.b svg { width: 1.25em; height: 1.25em; fill: currentColor }
+.b.main { background: var(--button); color: var(--buttontext) }
+.b[aria-pressed=true] { color: var(--accent) }
+#where { min-width: 3.4em; text-align: center; font-variant-numeric: tabular-nums }
+#clock { font-size: 1.5em; font-weight: 700; font-variant-numeric: tabular-nums }
+
+/* loading bar */
+#load { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2 }
+#words { display: flex; justify-content: space-between; padding: 0 1.6vw .8vh; font-weight: 700; font-variant-numeric: tabular-nums }
+#words, #clock { text-shadow: 0 0 .3em rgb(var(--shade)), 0 0 .6em rgb(var(--shade)) }
+#ring { text-shadow: none }
+#stage { color: var(--text); font-weight: 400 }
+#bar { height: .9vh; background: var(--barback); overflow: hidden }
+#fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent2), var(--accent)); transition: width .35s }
+[data-bar=thick] #bar { height: 2.4vh }
+[data-bar=round] #load, [data-bar=blocks] #load { left: 4vw; right: 4vw; bottom: 3.4vh }
+[data-bar=round] #words, [data-bar=blocks] #words { padding-inline: 0 }
+[data-bar=round] #bar { height: 1.6vh; border-radius: 1vh }
+[data-bar=round] #fill { border-radius: 1vh }
+[data-bar=blocks] #bar { height: 1.8vh; -webkit-mask: repeating-linear-gradient(90deg, #000 0 1.6vw, transparent 1.6vw 2vw); mask: repeating-linear-gradient(90deg, #000 0 1.6vw, transparent 1.6vw 2vw) }
+[data-bar=ring] #load { left: auto; right: auto; bottom: 2.4vh; width: 100% }
+[data-bar=ring] #bar { display: none }
+[data-bar=ring] #words { flex-direction: column; align-items: center; gap: .3em }
+#ring { width: 6.4em; height: 6.4em; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--accent) var(--p, 0%), var(--barback) 0) }
+#ring b { width: 5em; height: 5em; border-radius: 50%; display: grid; place-items: center; background: rgb(var(--shade)) }
+[data-bar=text] #bar, [data-bar=off] #load { display: none }
+body.bye { opacity: 0; transition: opacity 1.2s }
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation: none !important } }
