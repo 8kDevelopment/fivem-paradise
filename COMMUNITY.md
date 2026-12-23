@@ -14,8 +14,8 @@
 
 | I want to | Go here |
 |---|---|
-| Ask how something works | [Discussions](https://github.com/8kDevelopment/fivem-paradise/discussions) |
-| Show something I made | [Discussions](https://github.com/8kDevelopment/fivem-paradise/discussions) |
+| Ask how something works | [Questions](https://github.com/8kDevelopment/fivem-paradise/discussions/categories/q-a) |
+| Show something I made | [Show and tell](https://github.com/8kDevelopment/fivem-paradise/discussions/categories/show-and-tell) |
 | Report a problem in the app | [Report a bug](https://github.com/8kDevelopment/fivem-paradise/issues/new?template=bug.yml) |
 | Suggest a tool or change | [Suggest an idea](https://github.com/8kDevelopment/fivem-paradise/issues/new?template=idea.yml) |
 | Report a security problem | [Security](SECURITY.md) |
