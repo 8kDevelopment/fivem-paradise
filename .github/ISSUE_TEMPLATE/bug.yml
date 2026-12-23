@@ -1,0 +1,55 @@
+name: Report a bug
+description: Something in the app does not work
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Remove server keys, passwords and database logins before you post. Everyone can read this.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: It is in the About tab.
+      placeholder: "2.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options:
+        - Windows 11
+        - Windows 10
+        - Ubuntu
+        - Debian
+        - Linux Mint
+        - Other Linux
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tab or tool
+      placeholder: "For example: Loading screen creator"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      placeholder: |
+        1. I opened ...
+        2. I pressed ...
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or error text
+      description: Drag pictures into this box.

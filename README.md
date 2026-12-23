@@ -56,9 +56,12 @@ To update later, press **UPDATE** in the app. **DOWNGRADE** goes back to an olde
 - Only convert mods you made or may use, and keep the author's name. The app does not open encrypted or escrow-locked files.
 - Always try new resources on a test server first.
 
-## Help
+## Community and help
 
-Found a problem? Open an [issue](https://github.com/8kDevelopment/fivem-paradise/issues) and say what you did, what happened and which version you use.
+- **[Community page](COMMUNITY.md):** where to ask, who is here and how to join in
+- **[Discussions](https://github.com/8kDevelopment/fivem-paradise/discussions):** questions and things you made
+- **[Report a bug or suggest an idea](https://github.com/8kDevelopment/fivem-paradise/issues/new/choose)**
+- **[Contributing](CONTRIBUTING.md)** and **[building from source](BUILDING.md)**
 
 ---
 
